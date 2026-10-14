@@ -1,7 +1,7 @@
-CREATE DATABASE IF NOT EXISTS `playdex`;
+CREATE SCHEMA `playdex`;
 USE `playdex`;
 
-CREATE TABLE IF NOT EXISTS `usuario` (
+CREATE TABLE `usuario` (
     `id_usuario` INT NOT NULL AUTO_INCREMENT,
     `email` VARCHAR(45) NOT NULL UNIQUE,
     `senha` VARCHAR(45) NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS `usuario` (
     PRIMARY KEY (`id_usuario`)
 );
 
-CREATE TABLE IF NOT EXISTS `jogo` (
+CREATE TABLE `jogo` (
     `id_jogo` INT NOT NULL AUTO_INCREMENT,
     `nome` VARCHAR(45) NOT NULL,
     `avaliacao` INT NOT NULL,
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS `jogo` (
     PRIMARY KEY (`id_jogo`)
 );
 
-CREATE TABLE IF NOT EXISTS `biblioteca` (
+CREATE TABLE `biblioteca` (
     `id_biblioteca` INT NOT NULL AUTO_INCREMENT,
     `data_criacao` DATE NOT NULL,
     `data_atualizacao` DATE NOT NULL,
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS `biblioteca` (
         ON UPDATE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS `lista_de_desejos` (
+CREATE TABLE `lista_de_desejos` (
     `id_lista` INT NOT NULL AUTO_INCREMENT,
     `data_criacao` DATE NOT NULL,
     `quantidade_jogos` INT NOT NULL DEFAULT 0,
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS `lista_de_desejos` (
         ON UPDATE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS `mercado` (
+CREATE TABLE `mercado` (
     `id_mercado` INT NOT NULL AUTO_INCREMENT,
     `nome` VARCHAR(45) NOT NULL,
     `preco` DECIMAL(10,2) NOT NULL,
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS `mercado` (
     PRIMARY KEY (`id_mercado`)
 );
 
-CREATE TABLE IF NOT EXISTS `desenvolvedor` (
+CREATE TABLE `desenvolvedor` (
     `id_desenvolvedor` INT NOT NULL AUTO_INCREMENT,
     `nome` VARCHAR(45) NOT NULL,
     `pais` VARCHAR(45) NOT NULL,
@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS `desenvolvedor` (
     PRIMARY KEY (`id_desenvolvedor`)
 );
 
-CREATE TABLE IF NOT EXISTS `distribuidora` (
+CREATE TABLE `distribuidora` (
     `id_distribuidora` INT NOT NULL AUTO_INCREMENT,
     `nome` VARCHAR(45) NOT NULL,
     `pais` VARCHAR(45) NOT NULL,
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS `distribuidora` (
     PRIMARY KEY (`id_distribuidora`)
 );
 
-CREATE TABLE IF NOT EXISTS `genero` (
+CREATE TABLE `genero` (
     `id_genero` INT NOT NULL AUTO_INCREMENT,
     `nome` VARCHAR(45) NOT NULL,
     `descricao` TEXT NOT NULL,
@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS `genero` (
     PRIMARY KEY (`id_genero`)
 );
 
-CREATE TABLE IF NOT EXISTS `jogodesenvolvedor` (
+CREATE TABLE `jogodesenvolvedor` (
     `id_jogodesenvolvedor` INT NOT NULL AUTO_INCREMENT,
     `id_jogo` INT NOT NULL,
     `id_desenvolvedor` INT NOT NULL,
@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS `jogodesenvolvedor` (
         ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS `jogogenero` (
+CREATE TABLE `jogogenero` (
     `id_jogogenero` INT NOT NULL AUTO_INCREMENT,
     `id_jogo` INT NOT NULL,
     `id_genero` INT NOT NULL,
@@ -109,7 +109,7 @@ CREATE TABLE IF NOT EXISTS `jogogenero` (
         ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS `jogodistribuidora` (
+CREATE TABLE `jogodistribuidora` (
     `id_jogodistribuidora` INT NOT NULL AUTO_INCREMENT,
     `id_jogo` INT NOT NULL,
     `id_distribuidora` INT NOT NULL,
@@ -122,7 +122,7 @@ CREATE TABLE IF NOT EXISTS `jogodistribuidora` (
         ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS `jogomercado` (
+CREATE TABLE `jogomercado` (
     `id_jogomercado` INT NOT NULL AUTO_INCREMENT,
     `id_jogo` INT NOT NULL,
     `id_mercado` INT NOT NULL,
@@ -135,7 +135,7 @@ CREATE TABLE IF NOT EXISTS `jogomercado` (
         ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS `jogolista_desejo` (
+CREATE TABLE `jogolista_desejo` (
     `id_jogolista_desejo` INT NOT NULL AUTO_INCREMENT,
     `id_jogo` INT NOT NULL,
     `id_lista` INT NOT NULL,
@@ -148,7 +148,7 @@ CREATE TABLE IF NOT EXISTS `jogolista_desejo` (
         ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS `jogobiblioteca` (
+CREATE TABLE `jogobiblioteca` (
     `id_jogobiblioteca` INT NOT NULL AUTO_INCREMENT,
     `id_jogo` INT NOT NULL,
     `id_biblioteca` INT NOT NULL,
