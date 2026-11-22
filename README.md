@@ -1,6 +1,6 @@
 # PlayDex - Banco de Dados Relacional
 
-Projeto desenvolvido pela **Balacobaco Team** para a disciplina de Arquitetura de Banco de Dados (2026/2), contemplando modelagem conceitual/lógica normalizada até a 3FN, implementação física em MySQL, consultas analíticas, visões gerenciais, controle de acesso, transações e otimização de índices.
+Projeto desenvolvido pelo **Balacobaco Team** para a disciplina de Arquitetura de Banco de Dados (2026/2), contemplando modelagem conceitual/lógica normalizada até a 3FN, implementação física em MySQL, consultas analíticas, visões gerenciais, controle de acesso, transações e otimização de índices.
 
 ## Estrutura do Repositório
 
